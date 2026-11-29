@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NAPS Gown Collection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+/*
+VOICE: a calm, fast front-desk tool; nothing decorative in the way of the next student.
+IDEA: the collection desk ledger — a roll of graduates with a claret regalia ribbon marking who has their set.
+PICTURE: the working tool itself: big search, the roll, and the open student card with one big action button.
+COLOUR and TYPE: white / deep ink, claret #8a1538 as academic accent, teal for returned, amber for still out; Public Sans, tabular figures.
+LAYOUT: figures strip, search, then roll (left) + student card (right); card becomes a bottom sheet under 860px.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121014);--panel:light-dark(#f6f4f5,#1c191e);--line:light-dark(#e4dfe2,#2e2a31);
+--ink:light-dark(#18141a,#f1edf0);--mute:light-dark(#6b6370,#a59ca9);
+--claret:light-dark(#8a1538,#e0527a);--claretbg:light-dark(#f7e8ed,#3a1724);
+--teal:light-dark(#0b6e69,#4cc7bd);--tealbg:light-dark(#e2f3f1,#11312f);
+--amber:light-dark(#9a5a00,#f0b350);--amberbg:light-dark(#fdf1de,#3a2a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Public Sans",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(4vw,16px) 40px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:3px solid var(--claret);padding-bottom:14px}
+h1{font-size:clamp(26px,3.4vw,38px);line-height:1.05;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--mute);font-size:14px;margin-top:4px}
+.sync{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mute)}
+.sync.ok .dot{background:var(--teal)}.sync.bad .dot{background:var(--claret)}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;font-size:15px}
+.btn:hover{border-color:var(--mute)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.row:focus-visible,.chip:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+.btn.big{min-height:60px;font-size:18px;width:100%;border:0;color:#fff;background:var(--claret)}
+.btn.big.ret{background:var(--teal)}
+.btn.ghost{background:transparent}
+.warn{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--amberbg);color:var(--amber);font-weight:600;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0 6px}
+.stat{background:var(--panel);border-radius:12px;padding:12px 14px;border:0;text-align:left;cursor:pointer}
+.stat b{display:block;font-size:clamp(26px,3.2vw,38px);line-height:1.05;font-weight:800}
+.stat span{font-size:13px;color:var(--mute);font-weight:600}
+.stat.on{box-shadow:inset 0 0 0 2px var(--ink)}
+.stat.c b{color:var(--claret)}.stat.o b{color:var(--amber)}.stat.r b{color:var(--teal)}
+.bar{display:flex;height:8px;border-radius:5px;overflow:hidden;background:var(--line);margin:8px 0 18px}
+.bar i{display:block;height:100%;transition:width .4s}
+.search{position:relative}
+.search input{width:100%;min-height:58px;font-size:20px;padding:0 18px 0 50px;border-radius:14px;border:2px solid var(--line);background:var(--bg)}
+.search input:focus{border-color:var(--claret);outline:none}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.hint{font-size:13px;color:var(--mute);margin:6px 2px 12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px;font-weight:600}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:20px;align-items:start}
+.list{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 16px;border-bottom:1px solid var(--line);cursor:pointer;background:var(--bg)}
+.row:last-child{border-bottom:0}.row:hover{background:var(--panel)}.row.sel{background:var(--claretbg)}
+.row .nm{font-weight:700}.row .meta{grid-column:1;font-size:13px;color:var(--mute)}
+.pill{grid-row:1/3;grid-column:2;align-self:center;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.p-none{background:var(--panel);color:var(--mute)}.p-out{background:var(--amberbg);color:var(--amber)}.p-ret{background:var(--tealbg);color:var(--teal)}
+.empty{padding:28px 16px;color:var(--mute);text-align:center}
+mark{background:var(--amberbg);color:inherit;border-radius:3px}
+.card{position:sticky;top:16px;background:var(--panel);border-radius:16px;padding:20px}
+.card h2{font-size:26px;line-height:1.1;margin:0 0 2px}
+.card .sid{color:var(--mute);font-weight:600}
+.sizes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}
+.sz{background:var(--bg);border-radius:12px;padding:10px 12px}
+.sz span{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.sz b{display:block;font-size:24px;line-height:1.15}.sz small{font-size:12px;color:var(--mute)}
+dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:6px 10px;margin:0 0 16px;font-size:15px}
+dt{color:var(--mute)}dd{margin:0;overflow-wrap:anywhere}
+.hoodbox{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;background:var(--bg);border-radius:12px;padding:10px;margin:14px 0 8px}
+.hoodbox img{width:120px;height:120px;object-fit:contain;background:#fff;border-radius:10px;display:block}
+.hoodbox span{display:block;font-size:12px;color:var(--mute);font-weight:600}.hoodbox b{display:block;font-size:20px;line-height:1.2;margin:2px 0}
+.hd{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.sw{width:22px;height:22px;border-radius:6px;border:1px solid var(--line);flex:none}
+.linkbtn{background:none;border:0;padding:0;color:var(--claret);font-weight:600;cursor:pointer;text-decoration:underline;min-height:28px}
+.status{border-radius:12px;padding:12px 14px;margin-bottom:12px;font-weight:600}
+.status small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+textarea{width:100%;min-height:70px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:10px;font-size:16px;resize:vertical}
+label.l{display:block;font-size:13px;color:var(--mute);font-weight:600;margin:14px 0 4px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.placeholder{color:var(--mute);text-align:center;padding:40px 10px}
+.close{display:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:12px;display:flex;gap:14px;align-items:center;transition:transform .25s;z-index:30;max-width:calc(100vw - 24px)}
+.toast.show{transform:translateX(-50%)}
+.toast button{background:transparent;border:1px solid currentColor;color:inherit;border-radius:8px;min-height:36px;padding:0 12px;font-weight:700;cursor:pointer}
+dialog{border:0;border-radius:16px;padding:22px;max-width:520px;width:calc(100vw - 24px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin:0 0 6px;font-size:22px}
+.f input,.f select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+@media(max-width:860px){
+.main{grid-template-columns:minmax(0,1fr)}
+.card{position:fixed;inset:auto 0 0 0;top:auto;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;z-index:20;transform:translateY(105%);transition:transform .25s;box-shadow:0 -10px 40px rgba(0,0,0,.25);padding-bottom:max(20px,env(safe-area-inset-bottom))}
+.card.open{transform:none}.close{display:inline-flex;align-items:center;float:right}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sizes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.login{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+.lbox{width:100%;max-width:400px}
+.lbox h1{margin-bottom:6px}.lbox .sub{margin-bottom:18px}
+.lbox input{width:100%;min-height:50px;border-radius:12px;border:2px solid var(--line);background:var(--bg);padding:0 14px;font-size:17px}
+.lbox input:focus{border-color:var(--claret);outline:none}
+.lerr{color:var(--claret);font-weight:600;font-size:14px;margin-top:10px;min-height:20px}
+.me{font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="login" id="login">
+  <div class="lbox">
+    <h1>NAPS gown collection</h1>
+    <div class="sub">Staff sign-in</div>
+    <form id="loginForm" class="f">
+      <label class="l" for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="username" required>
+      <label class="l" for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password" required>
+      <button class="btn big" type="submit" style="margin-top:18px">Sign in</button>
+    </form>
+    <div class="lerr" id="loginErr" role="alert"></div>
+  </div>
+</main>
+<div class="wrap" id="app" hidden>
+<header>
+  <div>
+    <h1>NAPS gown collection</h1>
+    <div class="sub" id="sub">Sydney campus · hire regalia check-out and return · <span class="me" id="meTxt"></span></div>
+  </div>
+  <div class="hbtns">
+    <div class="sync" id="sync"><span class="dot"></span><span id="syncTxt">Connecting…</span></div>
+    <button class="btn" id="addBtn" type="button">+ Add student</button>
+    <button class="btn" id="expBtn" type="button">Export CSV</button>
+    <button class="btn ghost" id="outBtn" type="button" title="Sign out">Sign out</button>
+  </div>
+</header>
+<div class="warn" id="warn" hidden></div>
+
+<div class="stats" id="stats">
+  <button class="stat" data-f="all" type="button"><b id="sTotal">0</b><span>Total students</span></button>
+  <button class="stat c" data-f="none" type="button"><b id="sTodo">0</b><span>Yet to collect</span></button>
+  <button class="stat" data-f="collected" type="button"><b id="sColl">0</b><span>Have collected</span></button>
+  <button class="stat o" data-f="out" type="button"><b id="sOut">0</b><span>Yet to return</span></button>
+  <button class="stat r" data-f="ret" type="button"><b id="sRet">0</b><span>Returned</span></button>
+</div>
+<div class="bar" aria-hidden="true"><i id="bRet" style="background:var(--teal)"></i><i id="bOut" style="background:var(--amber)"></i></div>
+
+<div class="search">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <input id="q" type="search" placeholder="Search name or student ID" autocomplete="off" aria-label="Search by name or student ID">
+</div>
+<div class="hint">Press Enter to open the top match · press / to jump back to search</div>
+<div class="chips" id="courseChips"></div>
+
+<div class="main">
+  <div class="list" id="list" role="listbox" aria-label="Students"></div>
+  <aside class="card" id="card" aria-live="polite"><div class="placeholder">Search for a student and pick them from the list to see their order.</div></aside>
+</div>
+</div>
+
+<div class="toast" id="toast" role="status"><span id="toastTxt"></span><button id="undoBtn" type="button">Undo</button></div>
+
+<dialog id="addDlg">
+  <form method="dialog" id="addForm" class="f">
+    <h3>Add a walk-in student</h3>
+    <div class="grid2">
+      <div><label class="l" for="aN">Full name *</label><input id="aN" required></div>
+      <div><label class="l" for="aI">Student ID *</label><input id="aI" required></div>
+      <div><label class="l" for="aE">Email</label><input id="aE" type="email"></div>
+      <div><label class="l" for="aP">Phone</label><input id="aP" inputmode="tel"></div>
+    </div>
+    <label class="l" for="aC">Course *</label><select id="aC" required></select>
+    <div class="grid2">
+      <div><label class="l" for="aG">Gown size *</label><select id="aG" required><option>XS</option><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>XXL</option></select></div>
+      <div><label class="l" for="aM">Mortarboard *</label><select id="aM" required><option>S</option><option selected>M</option><option>L</option><option>XL</option></select></div>
+    </div>
+    <label class="l" for="aT">Gown type</label><select id="aT"><option>Bachelor Gown</option><option>Masters Gown</option></select>
+    <div class="sub" id="addErr" style="color:var(--claret)"></div>
+    <div class="acts"><button class="btn big" type="submit" style="width:auto;min-height:48px;padding:0 22px">Add student</button><button class="btn ghost" type="button" data-close>Cancel</button></div>
+  </form>
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
