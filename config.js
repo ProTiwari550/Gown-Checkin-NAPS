@@ -5,3 +5,4 @@ window.GOWN_CONFIG = {
   SUPABASE_KEY: 'sb_publishable_yKu_mb_8ILdtsHa8svo0ig_ffYH430K',
   EVENT: 'NAPS'
 };
+
