@@ -4,9 +4,9 @@ const EVENT = CFG.EVENT || 'NAPS';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const HOODS = {
-  'Bachelor of Business': {name:'Pillar box red', img:'hoods/business.jpg', dot:'#d2122e'},
-  'Bachelor of Information Technology': {name:'Royal blue', img:'hoods/it.jpg', dot:'#1c9ad6'},
-  'Master of Information Technology': {name:'Red with blue trim', img:'hoods/mit.jpg', dot:'linear-gradient(90deg,#d2122e 50%,#1c9ad6 50%)'}
+  'Bachelor of Business': {name:'Pillar box red', img:'business.jpg', dot:'#d2122e'},
+  'Bachelor of Information Technology': {name:'Royal blue', img:'it.jpg', dot:'#1c9ad6'},
+  'Master of Information Technology': {name:'Red with blue trim', img:'mit.jpg', dot:'linear-gradient(90deg,#d2122e 50%,#1c9ad6 50%)'}
 };
 const hoodOf = co => { const k = Object.keys(HOODS).find(k => String(co).startsWith(k)); return k ? HOODS[k] : null; };
 const MB = {S:'52cm or under',M:'53–55cm',L:'56–58cm',XL:'59cm or above'};
